@@ -1,7 +1,19 @@
 # PR Response Doc — CineLog Watchlist Feature
 
 ## AI Usage
-<!-- Fill in at the end — how you used AI tools during this project -->
+
+I used AI tools to help orient myself in the CineLog codebase by summarizing
+`models.py` and `services/collection_service.py` and explaining the validation
+and deduplication pattern used by `add_to_collection()`. I verified those
+explanations against the source code before implementing the watchlist changes.
+
+I also used AI to stress-test my reasoning for the default visibility and sort
+order decisions. This helped me more clearly acknowledge the privacy tradeoff
+of `public=True` and explain why recently added films are more useful than
+alphabetical ordering as the default.
+
+Finally, I used AI to review my Git workflow and check whether my final commit
+messages followed conventional commit format.
 
 ## Comment 1 — Rename
 **What I did:**
@@ -53,5 +65,42 @@ I combined the .gitignore changes and kept the relevant entries from both branch
 **How I verified no conflict remains:**
 I ran the full test suite with pytest tests/ -v and confirmed that all tests pass. I also used git log --merges origin/main..HEAD to confirm that no merge commits remain in the feature branch history.
 
+## Final Commit History
+
+![alt text](<Screenshot 2026-07-15 003322.png>)
+
 ## PR Description
-<!-- Written at the end — feature overview, design decisions, manual testing steps -->
+
+### Overview
+
+This PR adds and refines CineLog's watchlist feature. Users can add films they
+want to watch later and retrieve their saved watchlist through the REST API.
+The implementation validates film IDs, prevents duplicate entries, and follows
+the naming conventions used by the collection service.
+
+### Design decisions
+
+Watchlist entries remain public by default with `public=True`. CineLog is
+intended to encourage movie discovery and interaction between users, so public
+watchlists support that behavior without requiring additional setup. The
+tradeoff is that privacy-conscious users must explicitly change the visibility
+setting.
+
+Watchlists are sorted by `date_added` in descending order, so the most recently
+saved films appear first. This is more useful for normal browsing because users
+are often looking for something they recently added rather than searching
+alphabetically.
+
+### Manual testing
+
+1. Create and activate the virtual environment.
+2. Install dependencies with `pip install -r requirements.txt`.
+3. Start the application with `python app.py`.
+4. Create or identify a valid user UUID and film UUID.
+5. Send a request to add the film to the user's watchlist.
+6. Retrieve the user's watchlist and confirm the film appears.
+7. Add another film and confirm the newest entry appears first.
+8. Attempt to add the same film again and confirm the duplicate is rejected.
+9. Attempt to add a nonexistent film UUID and confirm the request produces the
+   expected not-found behavior.
+10. Run `pytest tests/ -v` and confirm that all tests pass.

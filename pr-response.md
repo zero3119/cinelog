@@ -25,13 +25,23 @@ I used test_add_to_collection_nonexistent_film_raises in tests/test_collection.p
 
 ## Comment 4 — Default visibility
 **My position:**
+I support keeping public=True as the default for watchlist entries.
+
 **Reasoning:**
+Watchlists contain movie preferences rather than sensitive information, and CineLog is intended to encourage interaction between users. Making watchlists public by default makes it easier for users to discover movies, share interests, and interact with each other.
+
 **Tradeoff acknowledged:**
+The tradeoff is that users who prefer privacy have to take an extra step to make their watchlist private, and some users could accidentally create a public entry without realizing it. For that reason, the visibility setting should be clearly communicated and easy to change.
 
 ## Comment 5 — Sort order
 **My position:**
+I agree that watchlists should default to sorting by date added, with the most recently added films first.
+
 **Reasoning:**
+When users browse their watchlist, they are often not searching for a specific movie. Instead, they may remember adding something recently and want to find it quickly. Sorting by date added makes the watchlist better reflect the user's recent interests and intentions.
+
 **Engagement with reviewer's point:**
+I agree with the reviewer's reasoning that most users are more likely to care about what they added recently than the alphabetical order of their list. Alphabetical sorting can still be useful when looking for a specific film, but it is less useful as the default browsing experience.
 
 ## Comment 6 — Rebase
 **What conflicted:**

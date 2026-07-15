@@ -45,8 +45,13 @@ I agree with the reviewer's reasoning that most users are more likely to care ab
 
 ## Comment 6 — Rebase
 **What conflicted:**
+The rebase initially caused a conflict in .gitignore. After completing the rebase, the tests also revealed that WatchlistEntry was missing from models.py because the updated main branch had migrated film IDs to UUIDs.
+
 **How I resolved it:**
+I combined the .gitignore changes and kept the relevant entries from both branches. I then restored the WatchlistEntry model and updated its film_id to use db.String(36) so it matches the UUID-based Film.id from main.
+
 **How I verified no conflict remains:**
+I ran the full test suite with pytest tests/ -v and confirmed that all tests pass. I also used git log --merges origin/main..HEAD to confirm that no merge commits remain in the feature branch history.
 
 ## PR Description
 <!-- Written at the end — feature overview, design decisions, manual testing steps -->

@@ -18,7 +18,10 @@ I compared the new watchlist logic with the existing deduplication pattern in ad
 
 ## Comment 3 — Missing test
 **What I did:**
+I created tests/test_watchlist.py and added a test that verifies add_to_watchlist() raises FilmNotFoundError when the provided film ID does not exist.
+
 **How I verified:**
+I used test_add_to_collection_nonexistent_film_raises in tests/test_collection.py as the model and followed the same fixture and assertion structure. I ran pytest tests/test_watchlist.py -v to verify the new test passes, followed by pytest tests/ -v to confirm the full test suite still passes.
 
 ## Comment 4 — Default visibility
 **My position:**

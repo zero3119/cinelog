@@ -11,7 +11,10 @@ I searched the project for all references to save_to_watchlist to confirm that t
 
 ## Comment 2 — Deduplication
 **What I did:**
+I added deduplication logic to add_to_watchlist() by following the existing pattern used by add_to_collection() in services/collection_service.py. Before creating a new watchlist entry, the function now checks whether an entry with the same user_id and film_id already exists. If a matching entry is found, the function raises the appropriate duplicate-entry exception instead of inserting another record.
+
 **How I verified:**
+I compared the new watchlist logic with the existing deduplication pattern in add_to_collection() to ensure consistency with the rest of the codebase. I also ran the full test suite with pytest tests/ -v to verify that the change did not break existing behavior.
 
 ## Comment 3 — Missing test
 **What I did:**
